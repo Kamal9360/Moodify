@@ -5,170 +5,170 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#130b20">
-<title>Moodify - Tamil Music Universe</title>
+<title>Moodify - Tamil Music</title>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-
 body{
- background:linear-gradient(145deg,#10091d,#211039,#10091d);
- color:#fff;font-family:Arial,sans-serif;
- min-height:100vh;padding-bottom:145px
+ background:linear-gradient(145deg,#10091d,#24103c,#10091d);
+ color:white;font-family:Arial,sans-serif;
+ min-height:100vh;padding-bottom:130px
 }
-
+button{cursor:pointer;font-family:inherit}
 header{
  padding:20px 6%;display:flex;
  justify-content:space-between;align-items:center;
- border-bottom:1px solid #ffffff12
+ border-bottom:1px solid #ffffff15
 }
-
-.logo{font-size:28px;font-weight:bold;color:#c59aff}
+.logo{font-size:27px;font-weight:bold;color:#c59aff}
 .logo span{color:white}
-
-button{cursor:pointer;font-family:inherit}
-
 .upload,.primary{
  background:#a76aff;color:white;border:0;
- padding:12px 17px;border-radius:12px;font-weight:bold
+ padding:12px 16px;border-radius:12px;font-weight:bold
 }
-
 main{max-width:1000px;margin:auto;padding:20px 6%}
-
-.hero{
- padding:30px 0;
- background:radial-gradient(ellipse at top left,#633b8840,transparent 70%)
-}
-
-.hero h1{font-size:38px;line-height:1.3}
+.hero{padding:30px 0}
+.hero h1{font-size:36px;line-height:1.3}
 .hero h1 span{color:#c59aff}
-.hero p{color:#bcb0ce;margin-top:12px;line-height:1.7}
-
-h2{font-size:21px;margin:30px 0 16px}
-
-.moods{
- display:grid;grid-template-columns:repeat(4,1fr);gap:12px
-}
-
+.hero p{color:#bcb0ce;margin-top:12px;line-height:1.6}
+h2{font-size:21px;margin:28px 0 15px}
+.moods{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
 .mood{
  background:#ffffff0c;border:1px solid #ffffff18;
- padding:18px 5px;border-radius:17px;
- text-align:center;cursor:pointer;transition:.2s
+ padding:17px 5px;border-radius:16px;text-align:center;cursor:pointer
 }
-
-.mood div{font-size:27px;margin-bottom:9px}
+.mood div{font-size:26px;margin-bottom:8px}
 .mood p{font-size:13px}
-
-.mood.active,.mood:active{
- background:#7540a7;border-color:#c59aff
-}
-
-.discover-grid{
- display:grid;grid-template-columns:repeat(2,1fr);gap:13px
-}
-
+.mood.active{background:#7540a7;border-color:#c59aff}
+.discover-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .discover-card{
  background:linear-gradient(135deg,#302047,#512d72);
- border:1px solid #ffffff20;border-radius:17px;padding:18px
+ border:1px solid #ffffff20;border-radius:16px;padding:17px
 }
-
-.discover-card .emoji{font-size:29px;margin-bottom:10px}
-.discover-card h3{font-size:16px;margin-bottom:7px}
-.discover-card p{color:#c5b5d8;font-size:12px;margin-bottom:15px}
+.discover-card .emoji{font-size:27px;margin-bottom:9px}
+.discover-card h3{font-size:15px;margin-bottom:7px}
+.discover-card p{color:#c5b5d8;font-size:12px;margin-bottom:13px}
 .discover-card button{
  background:#a76aff;border:0;color:white;
- padding:10px 14px;border-radius:10px;font-weight:bold
+ padding:10px 13px;border-radius:10px
 }
-
 .search{
  width:100%;padding:15px;background:#ffffff10;
  border:1px solid #ffffff25;border-radius:12px;
  color:white;outline:none;font-size:15px
 }
-
 .search::placeholder{color:#b9abc9}
-
-.tabs{display:flex;gap:10px;margin:16px 0;overflow-x:auto}
-
+.tabs{display:flex;gap:9px;margin:15px 0;overflow-x:auto}
 .tab{
  flex-shrink:0;background:#ffffff10;border:1px solid #ffffff20;
- color:white;padding:10px 17px;border-radius:20px
+ color:white;padding:10px 16px;border-radius:20px
 }
-
 .tab.active{background:#7540a7;border-color:#c59aff}
-
-.songs{display:grid;gap:12px}
-
+.songs{display:grid;gap:11px}
 .song{
  display:flex;align-items:center;gap:12px;
- background:#ffffff0c;padding:12px;border-radius:15px
+ background:#ffffff0c;padding:12px;border-radius:14px
 }
-
 .art{
  width:54px;height:54px;flex-shrink:0;border-radius:12px;
  background:linear-gradient(135deg,#6934a1,#dc72bd);
  display:grid;place-items:center;font-size:24px
 }
-
 .info{flex:1;min-width:0}
 .info strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.info small{display:block;color:#b9abc9;margin-top:6px;font-size:12px}
-
-.action{
- background:none;border:0;color:white;font-size:20px;padding:5px
-}
-
+.info small{display:block;color:#b9abc9;margin-top:5px}
+.action{background:none;border:0;color:white;font-size:20px;padding:5px}
 .action.fav{color:#ff78b5}
-
 .empty{text-align:center;color:#b9abc9;padding:25px 5px}
+.status{font-size:12px;color:#b9abc9;margin-top:12px}
+#file{display:none}
 
+/* MINI PLAYER */
 .player{
  position:fixed;bottom:0;left:0;width:100%;
  background:#1b102b;border-top:1px solid #ffffff25;
- padding:13px 5%;z-index:10
+ padding:12px 5%;z-index:10
 }
-
-.progress{
- width:100%;height:5px;background:#ffffff25;
- border-radius:10px;margin:12px 0;cursor:pointer
-}
-
-.progress-fill{
- height:100%;width:0%;background:#c59aff;border-radius:10px
-}
-
 .player-top{display:flex;align-items:center;gap:12px}
-
 .player-info{flex:1;min-width:0}
-.player-info strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.player-info strong{
+ display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap
+}
 .player-info small{color:#b9abc9}
-
 .controls{
- display:flex;justify-content:center;align-items:center;gap:20px
+ display:flex;justify-content:center;align-items:center;gap:19px;margin-top:10px
 }
-
-.controls button{
- background:none;border:0;color:white;font-size:21px
-}
-
+.controls button{background:none;border:0;color:white;font-size:21px}
 .controls .main-play{
+ background:#a76aff;border-radius:50%;width:42px;height:42px
+}
+.progress{
+ height:5px;background:#ffffff25;border-radius:10px;
+ margin:11px 0;cursor:pointer
+}
+.progress-fill{height:100%;width:0;background:#c59aff;border-radius:10px}
+.time{display:flex;justify-content:space-between;color:#b9abc9;font-size:11px}
+
+/* FULL PLAYER */
+.full-player{
+ display:none;position:fixed;inset:0;z-index:30;
+ background:radial-gradient(ellipse at top,#58357b,#1b102c 55%,#10091d);
+ overflow-y:auto;padding:20px
+}
+.full-player.open{display:block}
+.full-inner{max-width:500px;margin:auto;text-align:center}
+.close{
+ display:block;margin-left:auto;background:#ffffff15;
+ border:0;color:white;border-radius:50%;width:42px;height:42px;font-size:22px
+}
+.big-art{
+ width:min(75vw,320px);aspect-ratio:1;
+ margin:30px auto;border-radius:25px;
+ background:linear-gradient(145deg,#8e4ed0,#321b56,#d46ba9);
+ box-shadow:0 15px 55px #0008;
+ display:grid;place-items:center;font-size:100px;
+ border:1px solid #ffffff30
+}
+.full-inner h1{font-size:25px;margin-top:15px;overflow-wrap:anywhere}
+.full-inner .sub{color:#c5b5d8;margin-top:8px}
+.visualizer{
+ height:65px;display:flex;justify-content:center;
+ align-items:center;gap:5px;margin:22px auto
+}
+.visualizer span{
+ display:block;width:5px;height:12px;border-radius:8px;
+ background:linear-gradient(#e7a6ff,#9254d2);
+ animation:wave .7s ease-in-out infinite alternate;
+ animation-play-state:paused
+}
+.visualizer.playing span{animation-play-state:running}
+.visualizer span:nth-child(2n){animation-delay:.2s}
+.visualizer span:nth-child(3n){animation-delay:.4s}
+.visualizer span:nth-child(4n){animation-delay:.1s}
+@keyframes wave{
+ from{height:8px}
+ to{height:55px}
+}
+.full-progress{margin:20px 0}
+.volume{margin:25px auto;max-width:320px}
+.volume label{display:block;color:#c5b5d8;margin-bottom:10px}
+input[type=range]{width:100%;accent-color:#c59aff}
+.full-controls{
+ display:flex;justify-content:center;align-items:center;
+ gap:25px;margin:25px 0
+}
+.full-controls button{
+ background:none;border:0;color:white;font-size:25px
+}
+.full-controls .main-play{
  background:#a76aff;border-radius:50%;
- width:43px;height:43px
+ width:65px;height:65px;font-size:27px
 }
-
-.time{
- display:flex;justify-content:space-between;
- color:#b9abc9;font-size:11px;margin-top:-7px;margin-bottom:10px
-}
-
-.status{font-size:12px;color:#b9abc9;margin-top:15px}
-
-#file{display:none}
-
 @media(max-width:550px){
  .moods{grid-template-columns:repeat(2,1fr)}
- .hero h1{font-size:31px}
+ .hero h1{font-size:30px}
  .discover-grid{grid-template-columns:repeat(2,1fr)}
- .controls{gap:17px}
+ .controls{gap:15px}
 }
 </style>
 </head>
@@ -182,14 +182,12 @@ h2{font-size:21px;margin:30px 0 16px}
 </header>
 
 <main>
-
 <section class="hero">
  <h1>Feel the Music.<br><span>Feel Your Mood.</span></h1>
- <p>Your personal Tamil music universe.<br>Every mood has a melody. 🎧</p>
+ <p>Your personal Tamil music universe. Every mood has a melody. 🎧</p>
 </section>
 
-<h2>How are you feeling?</h2>
-
+<h2>Choose Your Mood</h2>
 <section class="moods">
  <div class="mood active" onclick="chooseMood('All',this)"><div>🎵</div><p>All</p></div>
  <div class="mood" onclick="chooseMood('Happy',this)"><div>😊</div><p>Happy</p></div>
@@ -203,72 +201,19 @@ h2{font-size:21px;margin:30px 0 16px}
 </section>
 
 <h2>Discover Tamil Music 🌟</h2>
-
 <section class="discover-grid">
-
- <div class="discover-card">
-  <div class="emoji">😊</div>
-  <h3>Happy Hits</h3>
-  <p>Feel-good Tamil songs</p>
-  <button onclick="openOnline('Happy')">Explore →</button>
- </div>
-
- <div class="discover-card">
-  <div class="emoji">😢</div>
-  <h3>Emotional Melodies</h3>
-  <p>Heart-touching songs</p>
-  <button onclick="openOnline('Sad')">Explore →</button>
- </div>
-
- <div class="discover-card">
-  <div class="emoji">😎</div>
-  <h3>Chill Vibes</h3>
-  <p>Relaxing Tamil music</p>
-  <button onclick="openOnline('Chill')">Explore →</button>
- </div>
-
- <div class="discover-card">
-  <div class="emoji">🔥</div>
-  <h3>Kuthu Beats</h3>
-  <p>High-energy Tamil songs</p>
-  <button onclick="openOnline('Energetic')">Explore →</button>
- </div>
-
- <div class="discover-card">
-  <div class="emoji">❤️</div>
-  <h3>Love Melodies</h3>
-  <p>Romantic Tamil songs</p>
-  <button onclick="openOnline('Romantic')">Explore →</button>
- </div>
-
- <div class="discover-card">
-  <div class="emoji">🌙</div>
-  <h3>Night Vibes</h3>
-  <p>Peaceful melodies</p>
-  <button onclick="openOnline('Night')">Explore →</button>
- </div>
-
- <div class="discover-card">
-  <div class="emoji">💪</div>
-  <h3>Motivation</h3>
-  <p>Powerful Tamil songs</p>
-  <button onclick="openOnline('Motivation')">Explore →</button>
- </div>
-
- <div class="discover-card">
-  <div class="emoji">🥳</div>
-  <h3>Celebration</h3>
-  <p>Tamil party hits</p>
-  <button onclick="openOnline('Celebration')">Explore →</button>
- </div>
-
+ <div class="discover-card"><div class="emoji">😊</div><h3>Happy Hits</h3><p>Feel-good Tamil songs</p><button onclick="openOnline('Happy')">Explore →</button></div>
+ <div class="discover-card"><div class="emoji">😢</div><h3>Emotional Melodies</h3><p>Heart-touching songs</p><button onclick="openOnline('Sad')">Explore →</button></div>
+ <div class="discover-card"><div class="emoji">😎</div><h3>Chill Vibes</h3><p>Relaxing Tamil music</p><button onclick="openOnline('Chill')">Explore →</button></div>
+ <div class="discover-card"><div class="emoji">🔥</div><h3>Kuthu Beats</h3><p>High-energy Tamil songs</p><button onclick="openOnline('Energetic')">Explore →</button></div>
+ <div class="discover-card"><div class="emoji">❤️</div><h3>Love Melodies</h3><p>Romantic Tamil songs</p><button onclick="openOnline('Romantic')">Explore →</button></div>
+ <div class="discover-card"><div class="emoji">🌙</div><h3>Night Vibes</h3><p>Peaceful melodies</p><button onclick="openOnline('Night')">Explore →</button></div>
+ <div class="discover-card"><div class="emoji">💪</div><h3>Motivation</h3><p>Powerful Tamil songs</p><button onclick="openOnline('Motivation')">Explore →</button></div>
+ <div class="discover-card"><div class="emoji">🥳</div><h3>Celebration</h3><p>Tamil party hits</p><button onclick="openOnline('Celebration')">Explore →</button></div>
 </section>
 
 <h2 id="heading">My Tamil Music</h2>
-
-<input class="search" id="search"
- placeholder="Search your Tamil songs..."
- oninput="renderSongs()">
+<input class="search" id="search" placeholder="Search Tamil songs..." oninput="renderSongs()">
 
 <div class="tabs">
  <button class="tab active" onclick="showTab('all',this)">All Songs</button>
@@ -276,15 +221,13 @@ h2{font-size:21px;margin:30px 0 16px}
 </div>
 
 <section class="songs" id="songs">
- <p class="empty">Loading your music library...</p>
+ <p class="empty">Loading music library...</p>
 </section>
-
 <p class="status" id="storageStatus">Preparing storage...</p>
-
 </main>
 
+<!-- MINI PLAYER -->
 <footer class="player">
-
  <div class="player-top">
   <div class="art">♫</div>
   <div class="player-info">
@@ -292,17 +235,15 @@ h2{font-size:21px;margin:30px 0 16px}
    <small id="playStatus">Your Tamil Music Player</small>
   </div>
   <button class="action" id="playerFav" onclick="toggleCurrentFavorite()">♡</button>
+  <button class="action" onclick="openFullPlayer()">⛶</button>
  </div>
-
  <div class="progress" onclick="seekSong(event)">
   <div class="progress-fill" id="progressFill"></div>
  </div>
-
  <div class="time">
   <span id="currentTime">0:00</span>
   <span id="duration">0:00</span>
  </div>
-
  <div class="controls">
   <button onclick="previousSong()">⏮</button>
   <button onclick="toggleShuffle()" id="shuffleBtn">🔀</button>
@@ -310,42 +251,77 @@ h2{font-size:21px;margin:30px 0 16px}
   <button onclick="toggleRepeat()" id="repeatBtn">🔁</button>
   <button onclick="nextSong()">⏭</button>
  </div>
-
 </footer>
+
+<!-- FULL SCREEN PLAYER -->
+<section class="full-player" id="fullPlayer">
+ <div class="full-inner">
+  <button class="close" onclick="closeFullPlayer()">×</button>
+  <p style="color:#c5b5d8;margin-top:15px">NOW PLAYING</p>
+  <div class="big-art">♫</div>
+  <h1 id="fullTitle">No song playing</h1>
+  <p class="sub">Tamil Music • Moodify</p>
+
+  <div class="visualizer" id="visualizer">
+   <span></span><span></span><span></span><span></span><span></span>
+   <span></span><span></span><span></span><span></span><span></span>
+   <span></span><span></span><span></span><span></span><span></span>
+   <span></span><span></span><span></span><span></span><span></span>
+   <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="full-progress">
+   <div class="progress" onclick="seekSong(event)">
+    <div class="progress-fill" id="fullProgress"></div>
+   </div>
+   <div class="time">
+    <span id="fullTime">0:00</span>
+    <span id="fullDuration">0:00</span>
+   </div>
+  </div>
+
+  <div class="full-controls">
+   <button onclick="toggleShuffle()" id="fullShuffle">🔀</button>
+   <button onclick="previousSong()">⏮</button>
+   <button class="main-play" onclick="togglePlay()" id="fullPlay">▶</button>
+   <button onclick="nextSong()">⏭</button>
+   <button onclick="toggleRepeat()" id="fullRepeat">🔁</button>
+  </div>
+
+  <div class="volume">
+   <label>🔊 Volume</label>
+   <input type="range" min="0" max="100" value="80"
+    oninput="changeVolume(this.value)">
+  </div>
+
+  <button class="action" onclick="toggleCurrentFavorite()" style="font-size:25px">
+   <span id="fullFav">♡</span> Favourite
+  </button>
+ </div>
+</section>
 
 <audio id="audio"></audio>
 
 <script>
 const DB_NAME='MoodifyTamilDB';
 const STORE='songs';
-
-let db;
-let library=[];
-let current=-1;
-let selectedMood='All';
-let activeTab='all';
-let shuffle=false;
-let repeat=false;
-let currentURL=null;
+let db,library=[],current=-1;
+let selectedMood='All',activeTab='all';
+let shuffle=false,repeat=false,currentURL=null;
 
 const audio=document.getElementById('audio');
+audio.volume=.8;
 
 function openDatabase(){
  return new Promise((resolve,reject)=>{
   const request=indexedDB.open(DB_NAME,1);
-
   request.onupgradeneeded=e=>{
    const database=e.target.result;
    if(!database.objectStoreNames.contains(STORE)){
     database.createObjectStore(STORE,{keyPath:'id',autoIncrement:true});
    }
   };
-
-  request.onsuccess=e=>{
-   db=e.target.result;
-   resolve(db);
-  };
-
+  request.onsuccess=e=>{db=e.target.result;resolve(db)};
   request.onerror=()=>reject(request.error);
  });
 }
@@ -385,50 +361,37 @@ function deleteSong(id){
 async function refreshLibrary(){
  library=await getAllSongs();
  renderSongs();
-
  document.getElementById('storageStatus').textContent=
  library.length+' songs saved in this browser';
 }
 
 document.getElementById('file').addEventListener('change',async e=>{
- const files=[...e.target.files];
-
  try{
-  for(const file of files){
+  for(const file of e.target.files){
    if(!file.type.startsWith('audio/'))continue;
-
    await saveSong({
     name:file.name.replace(/\.[^/.]+$/,''),
-    blob:file,
-    mood:selectedMood==='All'?'Chill':selectedMood,
-    favorite:false,
-    addedAt:Date.now()
+    blob:file,mood:selectedMood==='All'?'Chill':selectedMood,
+    favorite:false,addedAt:Date.now()
    });
   }
-
   await refreshLibrary();
   alert('Songs saved successfully! 🎵');
-
  }catch(error){
-  alert('Storage problem. Check available device space.');
+  alert('Storage is full or unavailable.');
  }
-
  e.target.value='';
 });
 
 function chooseMood(mood,element){
  selectedMood=mood;
  activeTab='all';
-
  document.querySelectorAll('.mood').forEach(x=>x.classList.remove('active'));
  element.classList.add('active');
-
  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
  document.querySelector('.tab').classList.add('active');
-
  document.getElementById('heading').textContent=
  mood==='All'?'My Tamil Music':mood+' Tamil Music';
-
  renderSongs();
 }
 
@@ -447,60 +410,41 @@ function escapeHTML(str){
 
 function renderSongs(){
  const query=document.getElementById('search').value.toLowerCase();
-
- const filtered=library.filter(song=>{
-  const matchName=song.name.toLowerCase().includes(query);
-  const matchMood=selectedMood==='All'||song.mood===selectedMood;
-  const matchFav=activeTab==='all'||song.favorite;
-  return matchName&&matchMood&&matchFav;
- });
-
+ const filtered=library.filter(s=>
+  s.name.toLowerCase().includes(query)&&
+  (selectedMood==='All'||s.mood===selectedMood)&&
+  (activeTab==='all'||s.favorite)
+ );
  const container=document.getElementById('songs');
-
  if(!filtered.length){
-  container.innerHTML='<p class="empty">No songs found. Upload your Tamil MP3 songs 🎵</p>';
+  container.innerHTML='<p class="empty">No songs found. Upload Tamil MP3 songs 🎵</p>';
   return;
  }
-
- container.innerHTML=filtered.map(song=>`
+ container.innerHTML=filtered.map(s=>`
   <div class="song">
    <div class="art">🎵</div>
-   <div class="info">
-    <strong>${escapeHTML(song.name)}</strong>
-    <small>${escapeHTML(song.mood)} • Tamil Music</small>
-   </div>
-   <button class="action ${song.favorite?'fav':''}"
-    onclick="toggleFavorite(${song.id})">
-    ${song.favorite?'♥':'♡'}
-   </button>
-   <button class="action" onclick="playSong(${song.id})">▶</button>
-   <button class="action" onclick="removeSong(${song.id})">🗑</button>
-  </div>
- `).join('');
+   <div class="info"><strong>${escapeHTML(s.name)}</strong>
+   <small>${escapeHTML(s.mood)} • Tamil Music</small></div>
+   <button class="action ${s.favorite?'fav':''}" onclick="toggleFavorite(${s.id})">${s.favorite?'♥':'♡'}</button>
+   <button class="action" onclick="playSong(${s.id})">▶</button>
+   <button class="action" onclick="removeSong(${s.id})">🗑</button>
+  </div>`).join('');
 }
 
 function playSong(id){
  const song=library.find(s=>s.id===id);
  if(!song)return;
-
  current=id;
  audio.pause();
-
  if(currentURL)URL.revokeObjectURL(currentURL);
  currentURL=URL.createObjectURL(song.blob);
-
  audio.src=currentURL;
  audio.load();
-
- audio.play().then(()=>{
-  document.getElementById('playBtn').textContent='Ⅱ';
-  document.getElementById('playStatus').textContent='Now Playing ♪';
- }).catch(()=>{
-  document.getElementById('playStatus').textContent='Tap play to listen';
- });
-
+ audio.play().catch(()=>{});
  document.getElementById('current').textContent=song.name;
- document.getElementById('playerFav').textContent=song.favorite?'♥':'♡';
+ document.getElementById('fullTitle').textContent=song.name;
+ updateFavoriteButtons(song.favorite);
+ document.getElementById('playStatus').textContent='Now Playing ♪';
 }
 
 function togglePlay(){
@@ -508,14 +452,8 @@ function togglePlay(){
   if(library.length)playSong(library[0].id);
   return;
  }
-
- if(audio.paused){
-  audio.play();
-  document.getElementById('playBtn').textContent='Ⅱ';
- }else{
-  audio.pause();
-  document.getElementById('playBtn').textContent='▶';
- }
+ if(audio.paused)audio.play().catch(()=>{});
+ else audio.pause();
 }
 
 function getQueue(){
@@ -525,23 +463,17 @@ function getQueue(){
 function nextSong(){
  const queue=getQueue();
  if(!queue.length)return;
-
  const index=queue.findIndex(s=>s.id===current);
-
  if(shuffle&&queue.length>1){
-  let next;
-  do{next=Math.floor(Math.random()*queue.length)}
-  while(next===index);
-  playSong(queue[next].id);
- }else{
-  playSong(queue[(index+1+queue.length)%queue.length].id);
- }
+  let n;
+  do{n=Math.floor(Math.random()*queue.length)}while(n===index);
+  playSong(queue[n].id);
+ }else playSong(queue[(index+1+queue.length)%queue.length].id);
 }
 
 function previousSong(){
  const queue=getQueue();
  if(!queue.length)return;
-
  const index=queue.findIndex(s=>s.id===current);
  playSong(queue[(index-1+queue.length)%queue.length].id);
 }
@@ -549,29 +481,29 @@ function previousSong(){
 function toggleShuffle(){
  shuffle=!shuffle;
  document.getElementById('shuffleBtn').style.color=shuffle?'#c59aff':'white';
+ document.getElementById('fullShuffle').style.color=shuffle?'#c59aff':'white';
 }
 
 function toggleRepeat(){
  repeat=!repeat;
  audio.loop=repeat;
  document.getElementById('repeatBtn').style.color=repeat?'#c59aff':'white';
+ document.getElementById('fullRepeat').style.color=repeat?'#c59aff':'white';
 }
 
-audio.addEventListener('ended',()=>{
- if(!repeat)nextSong();
-});
+audio.addEventListener('ended',()=>{if(!repeat)nextSong()});
+
+function updateFavoriteButtons(fav){
+ document.getElementById('playerFav').textContent=fav?'♥':'♡';
+ document.getElementById('fullFav').textContent=fav?'♥':'♡';
+}
 
 async function toggleFavorite(id){
  const song=library.find(s=>s.id===id);
  if(!song)return;
-
  song.favorite=!song.favorite;
  await updateSong(song);
-
- if(current===id){
-  document.getElementById('playerFav').textContent=song.favorite?'♥':'♡';
- }
-
+ if(current===id)updateFavoriteButtons(song.favorite);
  renderSongs();
 }
 
@@ -580,94 +512,95 @@ function toggleCurrentFavorite(){
 }
 
 async function removeSong(id){
- if(!confirm('Delete this song from your library?'))return;
-
+ if(!confirm('Delete this song?'))return;
  if(current===id){
   audio.pause();
   audio.removeAttribute('src');
   audio.load();
-
   if(currentURL)URL.revokeObjectURL(currentURL);
   currentURL=null;
   current=-1;
-
   document.getElementById('current').textContent='No song playing';
-  document.getElementById('playBtn').textContent='▶';
+  document.getElementById('fullTitle').textContent='No song playing';
+  updateFavoriteButtons(false);
  }
-
  await deleteSong(id);
  await refreshLibrary();
 }
 
-function seekSong(event){
- if(!audio.duration)return;
-
- const rect=event.currentTarget.getBoundingClientRect();
- const position=(event.clientX-rect.left)/rect.width;
- audio.currentTime=Math.max(0,Math.min(1,position))*audio.duration;
+function formatTime(s){
+ if(!Number.isFinite(s))return '0:00';
+ return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 }
 
-function formatTime(seconds){
- if(!Number.isFinite(seconds))return '0:00';
- const minutes=Math.floor(seconds/60);
- const remaining=Math.floor(seconds%60);
- return minutes+':'+String(remaining).padStart(2,'0');
+function seekSong(e){
+ if(!audio.duration)return;
+ const rect=e.currentTarget.getBoundingClientRect();
+ audio.currentTime=Math.max(0,Math.min(1,(e.clientX-rect.left)/rect.width))*audio.duration;
 }
 
 audio.addEventListener('timeupdate',()=>{
  if(!audio.duration)return;
-
- document.getElementById('progressFill').style.width=
- (audio.currentTime/audio.duration*100)+'%';
-
- document.getElementById('currentTime').textContent=formatTime(audio.currentTime);
- document.getElementById('duration').textContent=formatTime(audio.duration);
-});
-
-audio.addEventListener('pause',()=>{
- document.getElementById('playBtn').textContent='▶';
+ const percent=audio.currentTime/audio.duration*100;
+ document.getElementById('progressFill').style.width=percent+'%';
+ document.getElementById('fullProgress').style.width=percent+'%';
+ const now=formatTime(audio.currentTime),end=formatTime(audio.duration);
+ document.getElementById('currentTime').textContent=now;
+ document.getElementById('fullTime').textContent=now;
+ document.getElementById('duration').textContent=end;
+ document.getElementById('fullDuration').textContent=end;
 });
 
 audio.addEventListener('play',()=>{
  document.getElementById('playBtn').textContent='Ⅱ';
+ document.getElementById('fullPlay').textContent='Ⅱ';
+ document.getElementById('visualizer').classList.add('playing');
 });
+
+audio.addEventListener('pause',()=>{
+ document.getElementById('playBtn').textContent='▶';
+ document.getElementById('fullPlay').textContent='▶';
+ document.getElementById('visualizer').classList.remove('playing');
+});
+
+function changeVolume(value){
+ audio.volume=Number(value)/100;
+}
+
+function openFullPlayer(){
+ document.getElementById('fullPlayer').classList.add('open');
+}
+
+function closeFullPlayer(){
+ document.getElementById('fullPlayer').classList.remove('open');
+}
 
 function openOnline(mood){
  const searches={
-  Happy:'Tamil happy hit songs',
-  Sad:'Tamil emotional melody songs',
-  Chill:'Tamil feel good chill songs',
-  Energetic:'Tamil kuthu dance hit songs',
-  Romantic:'Tamil romantic love melody songs',
-  Night:'Tamil peaceful night melody songs',
-  Motivation:'Tamil motivational songs',
-  Celebration:'Tamil celebration party hits'
+ Happy:'Tamil happy hit songs',
+ Sad:'Tamil emotional melody songs',
+ Chill:'Tamil feel good chill songs',
+ Energetic:'Tamil kuthu dance hit songs',
+ Romantic:'Tamil romantic love melody songs',
+ Night:'Tamil peaceful night melody songs',
+ Motivation:'Tamil motivational songs',
+ Celebration:'Tamil celebration party hits'
  };
-
- const query=searches[mood];
- if(!query)return;
-
- const url='https://www.youtube.com/results?search_query='+
- encodeURIComponent(query);
-
- window.open(url,'_blank');
+ window.open('https://www.youtube.com/results?search_query='+
+ encodeURIComponent(searches[mood]),'_blank');
 }
 
 async function startMoodify(){
  try{
   await openDatabase();
   await refreshLibrary();
-
   if(navigator.storage&&navigator.storage.persist){
    navigator.storage.persist().catch(()=>{});
   }
-
- }catch(error){
-  document.getElementById('storageStatus').textContent=
-  'Unable to open browser music storage.';
+ }catch(e){
+  document.getElementById('storageStatus').textContent='Storage unavailable.';
  }
 }
-
 startMoodify();
 </script>
 
