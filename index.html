@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moodify - Tamil Music</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:linear-gradient(145deg,#10091d,#21103b,#10091d);
+ color:white;font-family:Arial,sans-serif;min-height:100vh;
+ padding-bottom:110px
+}
+header{padding:22px 6%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:27px;font-weight:bold;color:#c59aff}
+.logo span{color:white}
+header button,.upload{
+ background:#a76aff;color:white;border:0;padding:11px 17px;
+ border-radius:12px;font-weight:bold;cursor:pointer
+}
+main{max-width:1000px;margin:auto;padding:15px 6%}
+.hero{padding:25px 0}
+.hero h1{font-size:35px;margin-bottom:10px}
+.hero h1 span{color:#c59aff}
+.hero p{color:#bcb0ce;line-height:1.6}
+.section-title{font-size:21px;margin:28px 0 15px}
+.moods{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.mood{
+ background:#ffffff0c;border:1px solid #ffffff16;
+ padding:17px 8px;border-radius:17px;text-align:center;
+ cursor:pointer;transition:.2s
+}
+.mood:active,.mood.active{background:#7540a7;border-color:#c59aff}
+.mood div{font-size:27px;margin-bottom:8px}
+.mood p{font-size:13px}
+.search{
+ width:100%;padding:15px;background:#ffffff10;
+ border:1px solid #ffffff20;border-radius:13px;
+ color:white;outline:none;font-size:15px
+}
+.search::placeholder{color:#b9abc9}
+.songs{display:grid;gap:11px}
+.song{
+ display:flex;align-items:center;gap:13px;
+ background:#ffffff0b;padding:12px;border-radius:14px
+}
+.art{
+ width:53px;height:53px;border-radius:11px;
+ background:linear-gradient(135deg,#6934a1,#dc72bd);
+ display:grid;place-items:center;font-size:23px
+}
+.info{flex:1;min-width:0}
+.info strong{display:block;margin-bottom:5px}
+.info small{color:#b9abc9}
+.play{
+ background:#a76aff;color:white;border:0;
+ border-radius:50%;width:38px;height:38px;font-size:17px
+}
+.empty{color:#b9abc9;padding:15px 0}
+.player{
+ position:fixed;bottom:0;left:0;width:100%;
+ background:#1b102b;border-top:1px solid #ffffff20;
+ padding:15px 6%;display:flex;align-items:center;gap:14px;
+ z-index:5
+}
+.player-info{flex:1;min-width:0}
+.player-info strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.player-info small{color:#b9abc9}
+.controls{display:flex;align-items:center;gap:12px}
+.controls button{background:none;border:0;color:white;font-size:23px}
+#file{display:none}
+@media(max-width:550px){
+ .moods{grid-template-columns:repeat(2,1fr)}
+ .hero h1{font-size:29px}
+ .player{gap:9px;padding:13px 4%}
+ .controls{gap:8px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">♫ MOOD<span>IFY</span></div>
+ <button onclick="document.getElementById('file').click()">＋ Upload</button>
+ <input type="file" id="file" accept="audio/*" multiple>
+</header>
+
+<main>
+ <section class="hero">
+  <h1>Feel the Music.<br><span>Feel Your Mood.</span></h1>
+  <p>Your personal Tamil music universe. Choose your mood and enjoy your music.</p>
+ </section>
+
+ <h2 class="section-title">How are you feeling?</h2>
+ <section class="moods">
+  <div class="mood" onclick="chooseMood('Happy',this)"><div>😊</div><p>Happy</p></div>
+  <div class="mood" onclick="chooseMood('Sad',this)"><div>😢</div><p>Sad</p></div>
+  <div class="mood" onclick="chooseMood('Chill',this)"><div>😎</div><p>Chill</p></div>
+  <div class="mood" onclick="chooseMood('Energetic',this)"><div>🔥</div><p>Energetic</p></div>
+  <div class="mood" onclick="chooseMood('Romantic',this)"><div>❤️</div><p>Romantic</p></div>
+  <div class="mood" onclick="chooseMood('Night',this)"><div>🌙</div><p>Night</p></div>
+  <div class="mood" onclick="chooseMood('Motivation',this)"><div>💪</div><p>Motivation</p></div>
+  <div class="mood" onclick="chooseMood('Celebration',this)"><div>🥳</div><p>Celebration</p></div>
+ </section>
+
+ <h2 class="section-title" id="listTitle">Your Tamil Songs</h2>
+ <input class="search" id="search" placeholder="Search your uploaded Tamil songs..." oninput="renderSongs()">
+
+ <h2 class="section-title">My Music Library</h2>
+ <section class="songs" id="songs">
+  <p class="empty">Upload your Tamil MP3 songs to start listening 🎵</p>
+ </section>
+</main>
+
+<footer class="player">
+ <div class="art">♫</div>
+ <div class="player-info">
+  <strong id="current">No song playing</strong>
+  <small id="status">Your Tamil music player</small>
+ </div>
+ <div class="controls">
+  <button onclick="togglePlay()" id="playBtn">▶</button>
+ </div>
+</footer>
+
+<audio id="audio"></audio>
+
+<script>
+const audio=document.getElementById('audio');
+let library=[],current=-1,selectedMood='All';
+
+function chooseMood(mood,element){
+ selectedMood=mood;
+ document.querySelectorAll('.mood').forEach(x=>x.classList.remove('active'));
+ element.classList.add('active');
+ document.getElementById('listTitle').textContent=mood+' Tamil Music';
+ renderSongs();
+}
+
+document.getElementById('file').addEventListener('change',e=>{
+ [...e.target.files].forEach(file=>{
+  if(file.type.startsWith('audio/')){
+   library.push({
+    name:file.name.replace(/\.[^/.]+$/,''),
+    url:URL.createObjectURL(file),
+    mood:'All'
+   });
+  }
+ });
+ renderSongs();
+ e.target.value='';
+});
+
+function renderSongs(){
+ const query=document.getElementById('search').value.toLowerCase();
+ const filtered=library.map((song,index)=>({...song,index}))
+ .filter(s=>s.name.toLowerCase().includes(query));
+ const container=document.getElementById('songs');
+ if(!filtered.length){
+  container.innerHTML='<p class="empty">No songs found. Upload your Tamil songs 🎵</p>';
+  return;
+ }
+ container.innerHTML=filtered.map(s=>`
+ <div class="song">
+  <div class="art">🎵</div>
+  <div class="info"><strong>${escapeHTML(s.name)}</strong><small>My Tamil Music</small></div>
+  <button class="play" onclick="playSong(${s.index})">▶</button>
+ </div>`).join('');
+}
+
+function escapeHTML(str){
+ return str.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function playSong(index){
+ current=index;
+ audio.src=library[index].url;
+ audio.play();
+ document.getElementById('current').textContent=library[index].name;
+ document.getElementById('status').textContent='Now Playing ♪';
+ document.getElementById('playBtn').textContent='❚❚';
+}
+
+function togglePlay(){
+ if(current===-1){
+  if(library.length)playSong(0);
+  return;
+ }
+ if(audio.paused){
+  audio.play();
+  document.getElementById('playBtn').textContent='❚❚';
+ }else{
+  audio.pause();
+  document.getElementById('playBtn').textContent='▶';
+ }
+}
+
+audio.addEventListener('ended',()=>{
+ if(current<library.length-1)playSong(current+1);
+ else document.getElementById('playBtn').textContent='▶';
+});
+</script>
+</body>
+</html>
