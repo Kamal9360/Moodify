@@ -4,7 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Moodify | Tamil Music</title>
+<meta name="theme-color" content="#130b20">
+<title>Moodify - Tamil Music Universe</title>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -12,15 +13,16 @@
 body{
  background:linear-gradient(145deg,#10091d,#211039,#10091d);
  color:#fff;font-family:Arial,sans-serif;
- min-height:100vh;padding-bottom:125px
+ min-height:100vh;padding-bottom:145px
 }
 
 header{
  padding:20px 6%;display:flex;
- justify-content:space-between;align-items:center
+ justify-content:space-between;align-items:center;
+ border-bottom:1px solid #ffffff12
 }
 
-.logo{font-size:27px;font-weight:bold;color:#c59aff}
+.logo{font-size:28px;font-weight:bold;color:#c59aff}
 .logo span{color:white}
 
 button{cursor:pointer;font-family:inherit}
@@ -30,30 +32,51 @@ button{cursor:pointer;font-family:inherit}
  padding:12px 17px;border-radius:12px;font-weight:bold
 }
 
-main{max-width:950px;margin:auto;padding:15px 6%}
+main{max-width:1000px;margin:auto;padding:20px 6%}
 
-.hero{padding:25px 0}
-.hero h1{font-size:36px;line-height:1.3}
+.hero{
+ padding:30px 0;
+ background:radial-gradient(ellipse at top left,#633b8840,transparent 70%)
+}
+
+.hero h1{font-size:38px;line-height:1.3}
 .hero h1 span{color:#c59aff}
-.hero p{color:#bcb0ce;margin-top:10px;line-height:1.6}
+.hero p{color:#bcb0ce;margin-top:12px;line-height:1.7}
 
-h2{font-size:21px;margin:28px 0 15px}
+h2{font-size:21px;margin:30px 0 16px}
 
 .moods{
- display:grid;grid-template-columns:repeat(4,1fr);gap:11px
+ display:grid;grid-template-columns:repeat(4,1fr);gap:12px
 }
 
 .mood{
  background:#ffffff0c;border:1px solid #ffffff18;
- padding:17px 5px;border-radius:16px;
- text-align:center;cursor:pointer
+ padding:18px 5px;border-radius:17px;
+ text-align:center;cursor:pointer;transition:.2s
 }
 
-.mood div{font-size:26px;margin-bottom:8px}
+.mood div{font-size:27px;margin-bottom:9px}
 .mood p{font-size:13px}
 
-.mood.active{
+.mood.active,.mood:active{
  background:#7540a7;border-color:#c59aff
+}
+
+.discover-grid{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:13px
+}
+
+.discover-card{
+ background:linear-gradient(135deg,#302047,#512d72);
+ border:1px solid #ffffff20;border-radius:17px;padding:18px
+}
+
+.discover-card .emoji{font-size:29px;margin-bottom:10px}
+.discover-card h3{font-size:16px;margin-bottom:7px}
+.discover-card p{color:#c5b5d8;font-size:12px;margin-bottom:15px}
+.discover-card button{
+ background:#a76aff;border:0;color:white;
+ padding:10px 14px;border-radius:10px;font-weight:bold
 }
 
 .search{
@@ -64,39 +87,34 @@ h2{font-size:21px;margin:28px 0 15px}
 
 .search::placeholder{color:#b9abc9}
 
-.tabs{
- display:flex;gap:9px;overflow-x:auto;
- padding:5px 0;margin:15px 0
-}
+.tabs{display:flex;gap:10px;margin:16px 0;overflow-x:auto}
 
 .tab{
- flex-shrink:0;background:#ffffff10;
- border:1px solid #ffffff20;color:white;
- padding:10px 16px;border-radius:20px
+ flex-shrink:0;background:#ffffff10;border:1px solid #ffffff20;
+ color:white;padding:10px 17px;border-radius:20px
 }
 
 .tab.active{background:#7540a7;border-color:#c59aff}
 
-.songs{display:grid;gap:11px}
+.songs{display:grid;gap:12px}
 
 .song{
  display:flex;align-items:center;gap:12px;
- background:#ffffff0c;padding:12px;border-radius:14px
+ background:#ffffff0c;padding:12px;border-radius:15px
 }
 
 .art{
- width:53px;height:53px;flex-shrink:0;
- border-radius:12px;background:linear-gradient(135deg,#6934a1,#dc72bd);
- display:grid;place-items:center;font-size:23px
+ width:54px;height:54px;flex-shrink:0;border-radius:12px;
+ background:linear-gradient(135deg,#6934a1,#dc72bd);
+ display:grid;place-items:center;font-size:24px
 }
 
 .info{flex:1;min-width:0}
 .info strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.info small{display:block;color:#b9abc9;margin-top:5px}
+.info small{display:block;color:#b9abc9;margin-top:6px;font-size:12px}
 
 .action{
- background:none;border:0;color:white;
- font-size:20px;padding:5px
+ background:none;border:0;color:white;font-size:20px;padding:5px
 }
 
 .action.fav{color:#ff78b5}
@@ -109,6 +127,15 @@ h2{font-size:21px;margin:28px 0 15px}
  padding:13px 5%;z-index:10
 }
 
+.progress{
+ width:100%;height:5px;background:#ffffff25;
+ border-radius:10px;margin:12px 0;cursor:pointer
+}
+
+.progress-fill{
+ height:100%;width:0%;background:#c59aff;border-radius:10px
+}
+
 .player-top{display:flex;align-items:center;gap:12px}
 
 .player-info{flex:1;min-width:0}
@@ -116,8 +143,7 @@ h2{font-size:21px;margin:28px 0 15px}
 .player-info small{color:#b9abc9}
 
 .controls{
- display:flex;justify-content:center;align-items:center;
- gap:18px;margin-top:12px
+ display:flex;justify-content:center;align-items:center;gap:20px
 }
 
 .controls button{
@@ -129,14 +155,20 @@ h2{font-size:21px;margin:28px 0 15px}
  width:43px;height:43px
 }
 
-#file{display:none}
+.time{
+ display:flex;justify-content:space-between;
+ color:#b9abc9;font-size:11px;margin-top:-7px;margin-bottom:10px
+}
 
-.status{font-size:12px;color:#b9abc9;margin-top:10px}
+.status{font-size:12px;color:#b9abc9;margin-top:15px}
+
+#file{display:none}
 
 @media(max-width:550px){
  .moods{grid-template-columns:repeat(2,1fr)}
- .hero h1{font-size:30px}
- .controls{gap:15px}
+ .hero h1{font-size:31px}
+ .discover-grid{grid-template-columns:repeat(2,1fr)}
+ .controls{gap:17px}
 }
 </style>
 </head>
@@ -146,14 +178,14 @@ h2{font-size:21px;margin:28px 0 15px}
 <header>
  <div class="logo">♫ MOOD<span>IFY</span></div>
  <button class="upload" onclick="document.getElementById('file').click()">＋ Upload</button>
- <input type="file" id="file" accept="audio/mpeg,audio/mp3,audio/*" multiple>
+ <input type="file" id="file" accept="audio/*" multiple>
 </header>
 
 <main>
 
 <section class="hero">
  <h1>Feel the Music.<br><span>Feel Your Mood.</span></h1>
- <p>Your personal Tamil music universe. Only Tamil songs. Always your mood.</p>
+ <p>Your personal Tamil music universe.<br>Every mood has a melody. 🎧</p>
 </section>
 
 <h2>How are you feeling?</h2>
@@ -170,10 +202,72 @@ h2{font-size:21px;margin:28px 0 15px}
  <div class="mood" onclick="chooseMood('Celebration',this)"><div>🥳</div><p>Celebration</p></div>
 </section>
 
+<h2>Discover Tamil Music 🌟</h2>
+
+<section class="discover-grid">
+
+ <div class="discover-card">
+  <div class="emoji">😊</div>
+  <h3>Happy Hits</h3>
+  <p>Feel-good Tamil songs</p>
+  <button onclick="openOnline('Happy')">Explore →</button>
+ </div>
+
+ <div class="discover-card">
+  <div class="emoji">😢</div>
+  <h3>Emotional Melodies</h3>
+  <p>Heart-touching songs</p>
+  <button onclick="openOnline('Sad')">Explore →</button>
+ </div>
+
+ <div class="discover-card">
+  <div class="emoji">😎</div>
+  <h3>Chill Vibes</h3>
+  <p>Relaxing Tamil music</p>
+  <button onclick="openOnline('Chill')">Explore →</button>
+ </div>
+
+ <div class="discover-card">
+  <div class="emoji">🔥</div>
+  <h3>Kuthu Beats</h3>
+  <p>High-energy Tamil songs</p>
+  <button onclick="openOnline('Energetic')">Explore →</button>
+ </div>
+
+ <div class="discover-card">
+  <div class="emoji">❤️</div>
+  <h3>Love Melodies</h3>
+  <p>Romantic Tamil songs</p>
+  <button onclick="openOnline('Romantic')">Explore →</button>
+ </div>
+
+ <div class="discover-card">
+  <div class="emoji">🌙</div>
+  <h3>Night Vibes</h3>
+  <p>Peaceful melodies</p>
+  <button onclick="openOnline('Night')">Explore →</button>
+ </div>
+
+ <div class="discover-card">
+  <div class="emoji">💪</div>
+  <h3>Motivation</h3>
+  <p>Powerful Tamil songs</p>
+  <button onclick="openOnline('Motivation')">Explore →</button>
+ </div>
+
+ <div class="discover-card">
+  <div class="emoji">🥳</div>
+  <h3>Celebration</h3>
+  <p>Tamil party hits</p>
+  <button onclick="openOnline('Celebration')">Explore →</button>
+ </div>
+
+</section>
+
 <h2 id="heading">My Tamil Music</h2>
 
 <input class="search" id="search"
- placeholder="Search Tamil songs..."
+ placeholder="Search your Tamil songs..."
  oninput="renderSongs()">
 
 <div class="tabs">
@@ -182,10 +276,10 @@ h2{font-size:21px;margin:28px 0 15px}
 </div>
 
 <section class="songs" id="songs">
- <p class="empty">Loading your Tamil music library...</p>
+ <p class="empty">Loading your music library...</p>
 </section>
 
-<p class="status" id="storageStatus">Preparing your music library...</p>
+<p class="status" id="storageStatus">Preparing storage...</p>
 
 </main>
 
@@ -198,6 +292,15 @@ h2{font-size:21px;margin:28px 0 15px}
    <small id="playStatus">Your Tamil Music Player</small>
   </div>
   <button class="action" id="playerFav" onclick="toggleCurrentFavorite()">♡</button>
+ </div>
+
+ <div class="progress" onclick="seekSong(event)">
+  <div class="progress-fill" id="progressFill"></div>
+ </div>
+
+ <div class="time">
+  <span id="currentTime">0:00</span>
+  <span id="duration">0:00</span>
  </div>
 
  <div class="controls">
@@ -223,6 +326,7 @@ let selectedMood='All';
 let activeTab='all';
 let shuffle=false;
 let repeat=false;
+let currentURL=null;
 
 const audio=document.getElementById('audio');
 
@@ -233,9 +337,7 @@ function openDatabase(){
   request.onupgradeneeded=e=>{
    const database=e.target.result;
    if(!database.objectStoreNames.contains(STORE)){
-    database.createObjectStore(STORE,{
-     keyPath:'id',autoIncrement:true
-    });
+    database.createObjectStore(STORE,{keyPath:'id',autoIncrement:true});
    }
   };
 
@@ -250,8 +352,7 @@ function openDatabase(){
 
 function getAllSongs(){
  return new Promise((resolve,reject)=>{
-  const tx=db.transaction(STORE,'readonly');
-  const request=tx.objectStore(STORE).getAll();
+  const request=db.transaction(STORE,'readonly').objectStore(STORE).getAll();
   request.onsuccess=()=>resolve(request.result);
   request.onerror=()=>reject(request.error);
  });
@@ -259,9 +360,7 @@ function getAllSongs(){
 
 function saveSong(song){
  return new Promise((resolve,reject)=>{
-  const tx=db.transaction(STORE,'readwrite');
-  const request=tx.objectStore(STORE).add(song);
-
+  const request=db.transaction(STORE,'readwrite').objectStore(STORE).add(song);
   request.onsuccess=()=>resolve(request.result);
   request.onerror=()=>reject(request.error);
  });
@@ -269,9 +368,7 @@ function saveSong(song){
 
 function updateSong(song){
  return new Promise((resolve,reject)=>{
-  const tx=db.transaction(STORE,'readwrite');
-  const request=tx.objectStore(STORE).put(song);
-
+  const request=db.transaction(STORE,'readwrite').objectStore(STORE).put(song);
   request.onsuccess=()=>resolve();
   request.onerror=()=>reject(request.error);
  });
@@ -279,9 +376,7 @@ function updateSong(song){
 
 function deleteSong(id){
  return new Promise((resolve,reject)=>{
-  const tx=db.transaction(STORE,'readwrite');
-  const request=tx.objectStore(STORE).delete(id);
-
+  const request=db.transaction(STORE,'readwrite').objectStore(STORE).delete(id);
   request.onsuccess=()=>resolve();
   request.onerror=()=>reject(request.error);
  });
@@ -289,22 +384,14 @@ function deleteSong(id){
 
 async function refreshLibrary(){
  library=await getAllSongs();
-
- if(current!==-1){
-  const playingId=library.findIndex(s=>s.id===current);
-  if(playingId===-1)current=-1;
- }
-
  renderSongs();
 
  document.getElementById('storageStatus').textContent=
- library.length+' songs saved in your browser';
+ library.length+' songs saved in this browser';
 }
 
 document.getElementById('file').addEventListener('change',async e=>{
  const files=[...e.target.files];
-
- if(!files.length)return;
 
  try{
   for(const file of files){
@@ -320,10 +407,10 @@ document.getElementById('file').addEventListener('change',async e=>{
   }
 
   await refreshLibrary();
-  alert('Your songs have been saved permanently in this browser! 🎵');
+  alert('Songs saved successfully! 🎵');
 
  }catch(error){
-  alert('Storage failed. Your browser may be out of space.');
+  alert('Storage problem. Check available device space.');
  }
 
  e.target.value='';
@@ -347,11 +434,15 @@ function chooseMood(mood,element){
 
 function showTab(tab,element){
  activeTab=tab;
-
  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
  element.classList.add('active');
-
  renderSongs();
+}
+
+function escapeHTML(str){
+ return String(str).replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
 }
 
 function renderSongs(){
@@ -361,7 +452,6 @@ function renderSongs(){
   const matchName=song.name.toLowerCase().includes(query);
   const matchMood=selectedMood==='All'||song.mood===selectedMood;
   const matchFav=activeTab==='all'||song.favorite;
-
   return matchName&&matchMood&&matchFav;
  });
 
@@ -389,22 +479,17 @@ function renderSongs(){
  `).join('');
 }
 
-function escapeHTML(str){
- return str.replace(/[&<>"']/g,c=>({
-  '&':'&amp;','<':'&lt;','>':'&gt;',
-  '"':'&quot;',"'":'&#39;'
- }[c]));
-}
-
 function playSong(id){
  const song=library.find(s=>s.id===id);
  if(!song)return;
 
  current=id;
+ audio.pause();
 
- if(audio.src)audio.pause();
+ if(currentURL)URL.revokeObjectURL(currentURL);
+ currentURL=URL.createObjectURL(song.blob);
 
- audio.src=URL.createObjectURL(song.blob);
+ audio.src=currentURL;
  audio.load();
 
  audio.play().then(()=>{
@@ -433,54 +518,47 @@ function togglePlay(){
  }
 }
 
-function getPlayQueue(){
- return library.filter(song=>
-  activeTab==='favorites'?song.favorite:true
- );
+function getQueue(){
+ return library.filter(s=>activeTab==='favorites'?s.favorite:true);
 }
 
 function nextSong(){
- let queue=getPlayQueue();
+ const queue=getQueue();
  if(!queue.length)return;
 
- let index=queue.findIndex(s=>s.id===current);
+ const index=queue.findIndex(s=>s.id===current);
 
  if(shuffle&&queue.length>1){
   let next;
-  do{
-   next=Math.floor(Math.random()*queue.length);
-  }while(next===index);
+  do{next=Math.floor(Math.random()*queue.length)}
+  while(next===index);
   playSong(queue[next].id);
  }else{
-  playSong(queue[(index+1)%queue.length].id);
+  playSong(queue[(index+1+queue.length)%queue.length].id);
  }
 }
 
 function previousSong(){
- let queue=getPlayQueue();
+ const queue=getQueue();
  if(!queue.length)return;
 
- let index=queue.findIndex(s=>s.id===current);
+ const index=queue.findIndex(s=>s.id===current);
  playSong(queue[(index-1+queue.length)%queue.length].id);
 }
 
 function toggleShuffle(){
  shuffle=!shuffle;
- document.getElementById('shuffleBtn').style.color=
- shuffle?'#c59aff':'white';
+ document.getElementById('shuffleBtn').style.color=shuffle?'#c59aff':'white';
 }
 
 function toggleRepeat(){
  repeat=!repeat;
  audio.loop=repeat;
- document.getElementById('repeatBtn').style.color=
- repeat?'#c59aff':'white';
+ document.getElementById('repeatBtn').style.color=repeat?'#c59aff':'white';
 }
 
 audio.addEventListener('ended',()=>{
- if(!repeat){
-  nextSong();
- }
+ if(!repeat)nextSong();
 });
 
 async function toggleFavorite(id){
@@ -491,8 +569,7 @@ async function toggleFavorite(id){
  await updateSong(song);
 
  if(current===id){
-  document.getElementById('playerFav').textContent=
-  song.favorite?'♥':'♡';
+  document.getElementById('playerFav').textContent=song.favorite?'♥':'♡';
  }
 
  renderSongs();
@@ -508,7 +585,12 @@ async function removeSong(id){
  if(current===id){
   audio.pause();
   audio.removeAttribute('src');
+  audio.load();
+
+  if(currentURL)URL.revokeObjectURL(currentURL);
+  currentURL=null;
   current=-1;
+
   document.getElementById('current').textContent='No song playing';
   document.getElementById('playBtn').textContent='▶';
  }
@@ -517,12 +599,76 @@ async function removeSong(id){
  await refreshLibrary();
 }
 
-openDatabase()
-.then(refreshLibrary)
-.catch(()=>{
- document.getElementById('storageStatus').textContent=
- 'Unable to open browser storage. Please use a supported browser.';
+function seekSong(event){
+ if(!audio.duration)return;
+
+ const rect=event.currentTarget.getBoundingClientRect();
+ const position=(event.clientX-rect.left)/rect.width;
+ audio.currentTime=Math.max(0,Math.min(1,position))*audio.duration;
+}
+
+function formatTime(seconds){
+ if(!Number.isFinite(seconds))return '0:00';
+ const minutes=Math.floor(seconds/60);
+ const remaining=Math.floor(seconds%60);
+ return minutes+':'+String(remaining).padStart(2,'0');
+}
+
+audio.addEventListener('timeupdate',()=>{
+ if(!audio.duration)return;
+
+ document.getElementById('progressFill').style.width=
+ (audio.currentTime/audio.duration*100)+'%';
+
+ document.getElementById('currentTime').textContent=formatTime(audio.currentTime);
+ document.getElementById('duration').textContent=formatTime(audio.duration);
 });
+
+audio.addEventListener('pause',()=>{
+ document.getElementById('playBtn').textContent='▶';
+});
+
+audio.addEventListener('play',()=>{
+ document.getElementById('playBtn').textContent='Ⅱ';
+});
+
+function openOnline(mood){
+ const searches={
+  Happy:'Tamil happy hit songs',
+  Sad:'Tamil emotional melody songs',
+  Chill:'Tamil feel good chill songs',
+  Energetic:'Tamil kuthu dance hit songs',
+  Romantic:'Tamil romantic love melody songs',
+  Night:'Tamil peaceful night melody songs',
+  Motivation:'Tamil motivational songs',
+  Celebration:'Tamil celebration party hits'
+ };
+
+ const query=searches[mood];
+ if(!query)return;
+
+ const url='https://www.youtube.com/results?search_query='+
+ encodeURIComponent(query);
+
+ window.open(url,'_blank');
+}
+
+async function startMoodify(){
+ try{
+  await openDatabase();
+  await refreshLibrary();
+
+  if(navigator.storage&&navigator.storage.persist){
+   navigator.storage.persist().catch(()=>{});
+  }
+
+ }catch(error){
+  document.getElementById('storageStatus').textContent=
+  'Unable to open browser music storage.';
+ }
+}
+
+startMoodify();
 </script>
 
 </body>
